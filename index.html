@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Programación I — Keane Gunder Santos Balderrama</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Portafolio de Algoritmos en JavaScript + IA</h1>
+      <p>UCB "San Pablo" Santa Cruz · Programación I · Versión D</p>
+    </div>
+    <div class="student-info">
+      <strong>12 · SANTOS BALDERRAMA KEANE GUNDER</strong>
+      <p>CI: 9032393 · Docente: Ing. Escalante Eddy</p>
+    </div>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="mostrarSeccion('mod1', this)">Módulo 1: Enteros (E1–E5)</button>
+    <button class="nav-btn" onclick="mostrarSeccion('mod2', this)">Módulo 2: Cadenas (C1–C5)</button>
+    <button class="nav-btn" onclick="mostrarSeccion('mod3', this)">Módulo 3: Listas (L1–L5)</button>
+    <button class="nav-btn" onclick="mostrarSeccion('ia-sec', this)">🤖 Asistente IA (OpenAI)</button>
+  </nav>
+
+  <main>
+    <!-- MÓDULO 1: ENTEROS -->
+    <section id="mod1" class="module-section active">
+      <h2 class="module-title">Módulo 1 – Enteros</h2>
+      <div class="grid">
+
+        <!-- E1 -->
+        <div class="card">
+          <div>
+            <h3>E1 – Tabla de multiplicar</h3>
+            <p class="desc">Mostrar la tabla del n, de n×1 a n×10.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-E1" value="3" placeholder="Número entero n" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarE1()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('E1', ['3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('E1', ['3'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-E1">Resultado aquí...</div>
+        </div>
+
+        <!-- E2 -->
+        <div class="card">
+          <div>
+            <h3>E2 – Dígitos pares</h3>
+            <p class="desc">Contar cuántos dígitos pares tiene un entero positivo (solo aritmética).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-E2" value="4527" placeholder="Entero positivo" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarE2()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('E2', ['9032393'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('E2', ['4527'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-E2">Resultado aquí...</div>
+        </div>
+
+        <!-- E3 -->
+        <div class="card">
+          <div>
+            <h3>E3 – Número perfecto</h3>
+            <p class="desc">Indicar si la suma de sus divisores propios es igual al número.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-E3" value="28" placeholder="Entero positivo" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarE3()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('E3', ['393'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('E3', ['28'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-E3">Resultado aquí...</div>
+        </div>
+
+        <!-- E4 -->
+        <div class="card">
+          <div>
+            <h3>E4 – Potencia</h3>
+            <p class="desc">Calcular base^exponente con un ciclo (sin ** ni Math.pow).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-E4-a" value="2" placeholder="Base" />
+            <input type="text" id="in-E4-b" value="5" placeholder="Exponente" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarE4()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('E4', ['3', '9'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('E4', ['2', '5'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-E4">Resultado aquí...</div>
+        </div>
+
+        <!-- E5 -->
+        <div class="card">
+          <div>
+            <h3>E5 – Binario</h3>
+            <p class="desc">Convertir un entero a binario con divisiones sucesivas entre 2.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-E5" value="13" placeholder="Entero positivo" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarE5()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('E5', ['393'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('E5', ['13'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-E5">Resultado aquí...</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: CADENAS -->
+    <section id="mod2" class="module-section">
+      <h2 class="module-title">Módulo 2 – Cadenas</h2>
+      <div class="grid">
+
+        <!-- C1 -->
+        <div class="card">
+          <div>
+            <h3>C1 – Palabras con vocal</h3>
+            <p class="desc">Contar cuántas palabras empiezan con vocal.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-C1" value="ana come uvas" placeholder="Frase" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarC1()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('C1', ['SANTOS BALDERRAMA KEANE GUNDER'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('C1', ['ana come uvas'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-C1">Resultado aquí...</div>
+        </div>
+
+        <!-- C2 -->
+        <div class="card">
+          <div>
+            <h3>C2 – Cifrado</h3>
+            <p class="desc">Reemplazar cada letra por la siguiente del alfabeto (z → a).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-C2" value="hola" placeholder="Texto" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarC2()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('C2', ['KEANE'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('C2', ['hola'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-C2">Resultado aquí...</div>
+        </div>
+
+        <!-- C3 -->
+        <div class="card">
+          <div>
+            <h3>C3 – Eliminar vocales</h3>
+            <p class="desc">Mostrar el texto sin vocales.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-C3" value="Hola Mundo" placeholder="Texto" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarC3()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('C3', ['SANTOS BALDERRAMA KEANE GUNDER'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('C3', ['Hola Mundo'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-C3">Resultado aquí...</div>
+        </div>
+
+        <!-- C4 -->
+        <div class="card">
+          <div>
+            <h3>C4 – Palabra más corta</h3>
+            <p class="desc">Mostrar la palabra más corta de una frase (si empatan, la primera).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-C4" value="Me gusta programar" placeholder="Frase" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarC4()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('C4', ['SANTOS BALDERRAMA KEANE GUNDER'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('C4', ['Me gusta programar'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-C4">Resultado aquí...</div>
+        </div>
+
+        <!-- C5 -->
+        <div class="card">
+          <div>
+            <h3>C5 – Anagramas</h3>
+            <p class="desc">Indicar si dos palabras tienen exactamente las mismas letras.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-C5-a" value="roma" placeholder="Palabra 1" />
+            <input type="text" id="in-C5-b" value="amor" placeholder="Palabra 2" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarC5()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('C5', ['KEANE', 'SANTOS'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('C5', ['roma', 'amor'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-C5">Resultado aquí...</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: LISTAS -->
+    <section id="mod3" class="module-section">
+      <h2 class="module-title">Módulo 3 – Listas (arreglos)</h2>
+      <div class="grid">
+
+        <!-- L1 -->
+        <div class="card">
+          <div>
+            <h3>L1 – Suma de pares e impares</h3>
+            <p class="desc">Suma de pares e impares por separado (números separados por coma).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-L1" value="4,9,2,9,7" placeholder="Ej: 4,9,2,9,7" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarL1()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('L1', ['9,0,3,2,3,9,3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('L1', ['4,9,2,9,7'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-L1">Resultado aquí...</div>
+        </div>
+
+        <!-- L2 -->
+        <div class="card">
+          <div>
+            <h3>L2 – Rango</h3>
+            <p class="desc">Diferencia entre el mayor y el menor (sin Math.max/min).</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-L2" value="4,9,2,9,7" placeholder="Ej: 4,9,2,9,7" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarL2()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('L2', ['9,0,3,2,3,9,3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('L2', ['4,9,2,9,7'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-L2">Resultado aquí...</div>
+        </div>
+
+        <!-- L3 -->
+        <div class="card">
+          <div>
+            <h3>L3 – Cuadrados</h3>
+            <p class="desc">Nueva lista con el cuadrado de cada elemento.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-L3" value="4,9,2,9,7" placeholder="Ej: 4,9,2,9,7" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarL3()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('L3', ['9,0,3,2,3,9,3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('L3', ['4,9,2,9,7'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-L3">Resultado aquí...</div>
+        </div>
+
+        <!-- L4 -->
+        <div class="card">
+          <div>
+            <h3>L4 – ¿Está ordenada?</h3>
+            <p class="desc">Indicar si la lista está en orden de menor a mayor.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-L4" value="4,9,2,9,7" placeholder="Ej: 4,9,2,9,7" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarL4()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('L4', ['9,0,3,2,3,9,3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('L4', ['4,9,2,9,7'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-L4">Resultado aquí...</div>
+        </div>
+
+        <!-- L5 -->
+        <div class="card">
+          <div>
+            <h3>L5 – Valores repetidos</h3>
+            <p class="desc">Cuántos valores distintos aparecen más de una vez.</p>
+          </div>
+          <div class="inputs">
+            <input type="text" id="in-L5" value="4,9,2,9,7" placeholder="Ej: 4,9,2,9,7" />
+            <div class="btn-row">
+              <button class="run-btn" onclick="ejecutarL5()">Ejecutar</button>
+              <button class="data-btn" onclick="cargarDatos('L5', ['9,0,3,2,3,9,3'])">Mis datos</button>
+              <button class="data-btn" onclick="cargarDatos('L5', ['4,9,2,9,7'])">Ejemplo</button>
+            </div>
+          </div>
+          <div class="output" id="out-L5">Resultado aquí...</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PARTE B: ASISTENTE IA -->
+    <section id="ia-sec" class="module-section">
+      <h2 class="module-title">Parte B – Asistente IA (Integración con OpenAI)</h2>
+      <div class="ia-panel">
+
+        <div class="ia-grid">
+          <div>
+            <label for="openai-key">🔑 OpenAI API Key (pégalo solo para la defensa):</label>
+            <input type="password" id="openai-key" placeholder="sk-proj-..." autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="selector-ejercicio">📌 Selecciona el ejercicio (E1 – L5):</label>
+            <select id="selector-ejercicio" onchange="actualizarVistaCodigo()">
+              <option value="E1">E1 – Tabla de multiplicar (Enteros)</option>
+              <option value="E2">E2 – Dígitos pares (Enteros)</option>
+              <option value="E3">E3 – Número perfecto (Enteros)</option>
+              <option value="E4">E4 – Potencia (Enteros)</option>
+              <option value="E5">E5 – Binario (Enteros)</option>
+              <option value="C1">C1 – Palabras con vocal (Cadenas)</option>
+              <option value="C2">C2 – Cifrado (Cadenas)</option>
+              <option value="C3">C3 – Eliminar vocales (Cadenas)</option>
+              <option value="C4">C4 – Palabra más corta (Cadenas)</option>
+              <option value="C5">C5 – Anagramas (Cadenas)</option>
+              <option value="L1">L1 – Suma de pares e impares (Listas)</option>
+              <option value="L2">L2 – Rango (Listas)</option>
+              <option value="L3">L3 – Cuadrados (Listas)</option>
+              <option value="L4">L4 – ¿Está ordenada? (Listas)</option>
+              <option value="L5">L5 – Valores repetidos (Listas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label>Código de la función seleccionada que se enviará a la IA:</label>
+          <div class="code-preview" id="codigo-actual"></div>
+        </div>
+
+        <div class="ia-buttons">
+          <button class="ia-btn" onclick="consultarIA('explicar')">IA 1 – Explicar</button>
+          <button class="ia-btn" onclick="consultarIA('nuevo')">IA 2 – Nuevo ejercicio</button>
+          <button class="ia-btn" onclick="consultarIA('pruebas')">IA 3 – Casos de prueba</button>
+        </div>
+
+        <div>
+          <label>Respuesta de la IA:</label>
+          <div class="ia-response" id="respuesta-ia">Selecciona un ejercicio, pega tu API Key y presiona uno de los 3 botones...</div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

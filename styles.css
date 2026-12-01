@@ -1,0 +1,291 @@
+/* =========================================================
+   ESTILOS DEL PORTAFOLIO DE ALGORITMOS EN JAVASCRIPT + IA
+   Estudiante: Keane Gunder Santos Balderrama (Versión D)
+   ========================================================= */
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --primary: #38bdf8;
+  --primary-hover: #0284c7;
+  --accent: #10b981;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 4rem;
+}
+
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: var(--primary);
+}
+
+header p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.student-info {
+  text-align: right;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 2rem;
+  background-color: #162032;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: var(--primary);
+  color: #0f172a;
+  border-color: var(--primary);
+}
+
+main {
+  max-width: 1150px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.module-section {
+  display: none;
+}
+
+.module-section.active {
+  display: block;
+}
+
+.module-title {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+  border-left: 4px solid var(--primary);
+  padding-left: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.card p.desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input[type="text"], input[type="password"], select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--surface-alt);
+  background: #0f172a;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button.run-btn {
+  background: var(--primary);
+  color: #0f172a;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+button.run-btn:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}
+
+button.data-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid #475569;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+button.data-btn:hover {
+  background: #475569;
+}
+
+.output {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.65rem;
+  font-family: 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  min-height: 2.4rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.output.invalid {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Sección IA */
+.ia-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 700px) {
+  .ia-grid { grid-template-columns: 1fr; }
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.ia-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ia-btn {
+  background: var(--accent);
+  color: #06281e;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.ia-btn:hover {
+  filter: brightness(1.1);
+}
+
+.code-preview {
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-family: 'Consolas', monospace;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.ia-response {
+  background: #0b1120;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 1.1rem;
+  font-size: 0.93rem;
+  color: #f1f5f9;
+  min-height: 140px;
+  white-space: pre-wrap;
+}
+
+.error-text {
+  color: var(--danger);
+  font-weight: 600;
+}
